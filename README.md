@@ -21,6 +21,9 @@ git clone https://github.com/WhatDreamsCost/ComfyUI-LTX-Fast-DiffVAE.git
 
 Place the **`LTX Fast DiffVAE Patch`** node between your VAE loader and **`VAE Decode`** (or **`VAE Decode (Tiled)`**).
 
+<img width="1025" height="398" alt="Screenshot 2026-12-16 174123" src="https://github.com/user-attachments/assets/84c63496-6648-4f35-a869-eb63acf06097" />
+
+
 ### Low-VRAM & Tiled Decode Tip
 
 - **Push `tile_size` higher when using `VAE Decode (Tiled)`:** For very long/high-resolution videos, the extra VRAM headroom can potentially let you raise `tile_size` (e.g. `1024` instead of `512`) — cutting down redundant tile overlap so tiled decoding finishes noticeably faster.
