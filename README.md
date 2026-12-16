@@ -1,0 +1,33 @@
+# ComfyUI-LTX-Fast-DiffVAE
+
+~2x faster, lower-VRAM lossless decoding in ComfyUI for the **LTX-2.5 Diffusion Video VAE** (`ltx-2.5-video-vae-bf16.safetensors` / DiffVAE). This only accelerates the DiffVAE — not the convolutional VAE (`ltx-2.5-video-vae-conv-bf16.safetensors`).
+
+
+## Features
+
+- **~2x Faster Decoding:** Uses a custom 3D-cube-tiled Triton Neighborhood Attention kernel and fused Stage 5 ops to speed up DiffVAE decoding with no quality loss (tests showed 99.98% identical outputs).
+- **Low-VRAM Friendly (up to ~40% less peak VRAM):** Uses width chunking (auto-scaled by video size and GPU VRAM) and chunked output projections to cut peak VRAM — helping prevent OOMs and slow system-RAM spillover on low-VRAM GPUs.
+
+## Installation
+
+Clone into your `ComfyUI/custom_nodes/` folder and restart ComfyUI:
+
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/WhatDreamsCost/ComfyUI-LTX-Fast-DiffVAE.git
+```
+
+## Usage
+
+Place the **`LTX Fast DiffVAE Patch`** node between your VAE loader and **`VAE Decode`** (or **`VAE Decode (Tiled)`**).
+
+### Low-VRAM & Tiled Decode Tip
+
+- **Push `tile_size` higher when using `VAE Decode (Tiled)`:** For very long/high-resolution videos, the extra VRAM headroom can potentially let you raise `tile_size` (e.g. `1024` instead of `512`) — cutting down redundant tile overlap so tiled decoding finishes noticeably faster.
+- **Try untiled `VAE Decode`:** Because width chunking cuts peak VRAM significantly, many clips that previously OOM'd or spilled into system RAM can now decode untiled on some hardware.
+
+## Additional Info
+
+Potential room for improvements. I simply used Gemini to throw this together, and spent a few hours optimizing it, cleaning up the code, and running a bunch of tests.
+
+I got the original idea from this PR: https://github.com/Lightricks/LTX-2/pull/350
