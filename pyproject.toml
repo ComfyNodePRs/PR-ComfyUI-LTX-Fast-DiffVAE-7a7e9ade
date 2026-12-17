@@ -1,9 +1,13 @@
 [project]
 name = "ltx-fast-diffvae"
 description = "~2x faster LTX-2.5 DiffVAE decoding and up to ~40% less peak VRAM in ComfyUI."
-version = "0.1.4"
+version = "0.1.5"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
+dependencies = [
+    "triton-windows>=3.0.0; sys_platform == 'win32'",
+    "triton>=3.0.0; sys_platform == 'linux'",
+]
 
 [project.urls]
 Repository = "https://github.com/WhatDreamsCost/ComfyUI-LTX-Fast-DiffVAE"

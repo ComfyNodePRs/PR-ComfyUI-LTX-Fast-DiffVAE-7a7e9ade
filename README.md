@@ -10,12 +10,16 @@
 
 ## Installation
 
-Clone into your `ComfyUI/custom_nodes/` folder and restart ComfyUI:
+Install via **ComfyUI Manager** (search `LTX Fast DiffVAE`), or clone into `ComfyUI/custom_nodes/` and install requirements:
 
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/WhatDreamsCost/ComfyUI-LTX-Fast-DiffVAE.git
+cd ComfyUI-LTX-Fast-DiffVAE
+pip install -r requirements.txt
 ```
+
+> **Requirements:** Requires an NVIDIA GPU (RTX 30-series or newer) and **Triton** (`triton-windows` on Windows, `triton` on Linux). If you see `No module named 'triton'` (for example on ComfyUI Desktop), run `pip install triton-windows` inside your ComfyUI Python environment and restart ComfyUI.
 
 ## Usage
 

@@ -1,0 +1,2 @@
+triton-windows>=3.0.0; sys_platform == "win32"
+triton>=3.0.0; sys_platform == "linux"
